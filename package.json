@@ -1,0 +1,44 @@
+{
+  "name": "log2440-tp3",
+  "version": "1.0.0",
+  "description": "TP3 du cours LOG2440",
+  "license": "ISC",
+  "author": "LOG2440",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "http-server ./src -a localhost -p 3000 -c-1 -o .",
+    "cy:open": "cypress open",
+    "cy:headless": "cypress run --browser chrome",
+    "test": "start-server-and-test start http://localhost:3000 cy:open",
+    "test:headless": "start-server-and-test start http://localhost:3000 cy:headless",
+    "lint": "eslint ./src",
+    "lint:fix": "npm run lint -- --fix",
+    "test:unit": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --env=jsdom --verbose",
+    "test:coverage": "npm run test:unit -- --coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0", 
+    "cross-env": "^10.0.0",
+    "cypress": "15.10.0",
+    "eslint": "^9.33.0",
+    "globals": "^16.3.0",
+    "jest": "^30.0.5",
+    "jest-environment-jsdom": "^30.0.5",
+    "start-server-and-test": "^2.0.13"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "**/src/assets/js/managers/gameManager.js",
+      "**/src/assets/js/managers/scoreManager.js",
+      "**/src/assets/js/services/storageService.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "lcov"
+    ]
+  }
+}
