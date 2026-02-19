@@ -1,3 +1,4 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Bq790o_E)
 # TP3 PolyJeu
 
 Le but de ce travail est de vous introduire à la manipulation du DOM ainsi qu'approfondir vos connaissances en validation et vérification logicielle. Vous allez explorer la gestion des événements dans une page web ainsi que la communication entre plusieurs pages différentes sous le même domaine.
