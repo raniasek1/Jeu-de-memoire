@@ -18,8 +18,24 @@ export class GameManager {
     this.scoreManager = new ScoreManager(this.storeService);
     this.matchedPairFound = false;
 
-    this.gameBoard = this.initGameBoard();
-    this.gameState = this.initGameState();
+    const saved = this.storeService.loadData(GAME_STATE_KEY, localStorage);
+    const currentConfig = this.storeService.loadData(GAME_CONFIG_KEY);
+
+    const cols = currentConfig ? parseInt(currentConfig.gameSize.split("x")[0], 10) : null;
+    const rows = currentConfig ? parseInt(currentConfig.gameSize.split("x")[1], 10) : null;
+    const isValidSaved = saved && cols !== null &&
+      saved.gameBoard?.cols === cols &&
+      saved.gameBoard?.rows === rows &&
+      saved.gameBoard?.cardContents?.length === cols * rows;
+
+    if (isValidSaved) {
+      this.gameBoard = saved.gameBoard;
+      this.gameState = saved.gameState;
+    } else {
+      this.storeService.clearData(GAME_STATE_KEY, localStorage);
+      this.gameBoard = this.initGameBoard();
+      this.gameState = this.initGameState();
+    }
   }
 
   /**
@@ -159,10 +175,7 @@ export class GameManager {
   /** Charge l'état de la partie sauvegardée depuis localStorage */
   loadSavedGameState() {
     const saved = this.storeService.loadData(GAME_STATE_KEY, localStorage);
-    if (!saved) return false;
-    this.gameBoard = saved.gameBoard;
-    this.gameState = saved.gameState;
-    return true;
+    return saved !== null;
   }
   /** Supprime l'état de la partie sauvegardée */
   clearGameState() {

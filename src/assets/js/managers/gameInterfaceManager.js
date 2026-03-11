@@ -32,9 +32,9 @@ export class GameInterfaceManager {
     this.gameBoardElement.style.justifyContent = "center";
     this.gameBoardElement.style.gap = "10px";
 
-    gameBoard.cardContents.forEach((_, index) => {
+    gameBoard.cardContents.forEach((cardContent, index) => {
       const cardEl = this.createCardElement(index);
-      if (hasSaved && cardData.visible) {
+      if (hasSaved && cardContent.visible) {
         cardEl.setAttribute("data-hidden", "false");
         cardEl.querySelector(".game-card-front").style.opacity = "0";
         cardEl.querySelector(".game-card-back").style.opacity = "1";
@@ -110,14 +110,20 @@ export class GameInterfaceManager {
     this.gameManager.updateGameState(this.gameManager.gameBoard.cardContents[index].value);
     this.gameManager.setCardVisible(index);
     this.#updateRemainAttempts();
-
+    this.gameManager.saveGameState();
     // TODO : gérer la logique après la sélection de la deuxième carte
     if (this.secondCardElement !== null) {
       if (this.gameManager.matchedPairFound) {
         this.#handleMatchedPair();
       } else {
+        const firstIndex = parseInt(this.firstCardElement.getAttribute("data-index"), 10);
+        const secondIndex = parseInt(this.secondCardElement.getAttribute("data-index"), 10);
         await this.#handleUnmatchedPair();
+        this.gameManager.gameBoard.cardContents[firstIndex].visible = false;
+        this.gameManager.gameBoard.cardContents[secondIndex].visible = false;
         this.#resetSelection();
+        this.gameManager.saveGameState();
+        
       }
       if (this.gameManager.hasWon()) {
         this.#handleGameWin();
@@ -144,6 +150,7 @@ export class GameInterfaceManager {
    */
   resetGameInterface() {
     this.gameManager.resetGame();
+    this.gameManager.clearGameState();
     this.firstCardElement = null;
     this.secondCardElement = null;
     this.gameBoardElement.innerHTML = "";

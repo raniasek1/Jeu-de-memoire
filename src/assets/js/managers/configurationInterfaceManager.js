@@ -19,13 +19,21 @@ export class ConfigurationInterfaceManager {
             if (gameSizeEl) gameSizeEl.value = savedConfig.gameSize;
             if (maxAttemptsEl) maxAttemptsEl.value = savedConfig.maxAttempts;
             const radios = form.querySelectorAll("input[name='cardType']");
-            radios.forEach(r => {r.checked = r.value === savedConfig.cardType; });
+            radios.forEach(r => { r.checked = r.value === savedConfig.cardType; });
         }
         form.addEventListener("submit", (event) => {
             event.preventDefault();
-            const config = this.generateConfig(form);
-            this.storeService.clearData(GAME_STATE_KEY, localStorage);
-            this.storeService.saveData(this.gameConfigKey, config);
+            const newConfig = this.generateConfig(form);
+            const oldConfig = this.storeService.loadData(this.gameConfigKey);
+            const configChanged = !oldConfig ||
+                oldConfig.gameSize !== newConfig.gameSize ||
+                oldConfig.cardType !== newConfig.cardType ||
+                oldConfig.maxAttempts !== newConfig.maxAttempts;
+            if (configChanged) {
+                this.storeService.clearData(GAME_STATE_KEY, localStorage);
+            }
+            
+            this.storeService.saveData(this.gameConfigKey, newConfig);
             window.location.href = "game.html";
         });
     }
@@ -42,7 +50,7 @@ export class ConfigurationInterfaceManager {
         return { 
             gameSize: gameSizeEl ? gameSizeEl.value : '', 
             cardType: cardTypeEl ? cardTypeEl.value : '', 
-            maxAttempts: maxAttempsEl ? parseInt(maxAttempsEl.value, 10) : -1,
+            maxAttempts: maxAttempsEl ? parseInt(maxAttempsEl.value, 10) : 0,
         };
     }
 }
