@@ -51,17 +51,32 @@ describe('ScoreManager tests', () => {
     // TODO : Ajouter un test pour computeAveragePerGameSize et corriger le problème dans le code source
     it('computeAveragePerGameSize should return correct averages', () => {
         scoreManager.getAllScores = jest.fn().mockReturnValue(mockScores);
-        expect(true).toBe(false); // A compléter
+        const result = scoreManager.computeAveragePerGameSize();
+        expect(result['2x2'].sum).toBe(45);
+        expect(result['2x2'].length).toBe(2);
+        expect(result['2x2'].average).toBe(22.5);
+
+        expect(result['4x3'].sum).toBe(20);
+        expect(result['4x3'].length).toBe(1);
+        expect(result['4x3'].average).toBe(20);
+
+        expect(result['3x2'].sum).toBe(25);
+        expect(result['3x2'].length).toBe(1);
+        expect(result['3x2'].average).toBe(25);
     });
 
     // TODO : Ajouter un test pour computeAveragePerGameSize si aucune entrée n'existe
     it('computeAveragePerGameSize should return empty object if no scores', () => {
-        expect(true).toBe(false); // A compléter
+        scoreManager.getAllScores = jest.fn().mockReturnValue([]);
+        const result = scoreManager.computeAveragePerGameSize();
+        expect(result).toEqual({});
     });
 
     // TODO : Tester la fonction getMultiplicativeFactor
     it('getMultiplicativeFactor should return correct factor', () => {
-        expect(true).toBe(false); // A compléter
+        expect(scoreManager.getMultiplicativeFactor('4x3')).toBe(4);
+        expect(scoreManager.getMultiplicativeFactor('3x2')).toBe(2);
+        expect(scoreManager.getMultiplicativeFactor('2x2')).toBe(1); // A compléter
     });
 
 });

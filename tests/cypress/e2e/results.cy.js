@@ -30,10 +30,23 @@ describe("Results page", () => {
 
     // TODO : Ajouter un test pour vérifier que le bouton de suppression fonctionne correctement
     it("should delete all scores when delete button is clicked", () => {
-        cy.get("#delete-score-btn");
-    });
+        cy.get("#delete-score-btn").click();
+        cy.get("#result-table-body").should("contain.text", "Aucun score disponible.");
+        cy.get("#result-table-body tr").should("have.length", 2);
+    })
 
     // TODO : Compléter les tests de l'affichage des scores moyens par taille de jeu
-    it("should compute and display average scores when average button is clicked", () => { });
+    it("should compute and display average scores when average button is clicked", () => {
+        cy.get("#avg-score-btn").click();
+
+        cy.get("#average-score-content").should("contain.text", "2x2");
+        cy.get("#average-score-content").should("contain.text", "19.50");
+
+        cy.get("#average-score-content").should("contain.text", "3x2");
+        cy.get("#average-score-content").should("contain.text", "15.00");
+
+        cy.get("#average-score-content").should("contain.text", "4x3");
+        cy.get("#average-score-content").should("contain.text", "20.00");
+     });
 
 });

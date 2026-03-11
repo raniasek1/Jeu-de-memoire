@@ -1,5 +1,6 @@
 import { GAME_CONFIG_KEY, SCORE_KEY } from "../utils/consts.js";
 
+
 export class ScoreManager {
   /**
    * @param {StoreService} storeService
@@ -50,11 +51,14 @@ export class ScoreManager {
     const scores = this.getAllScores();
     return scores.reduce((acc, scoreInfo) => {
       const { score, gameSize } = scoreInfo;
+      const prev = acc[gameSize] || { sum: 0, length: 0 };
+      const newSum = prev.sum + score;
+      const newLength = prev.length + 1;
       acc[gameSize] = {
-        sum: (acc[gameSize] && acc[gameSize].sum || 0) + score,
-        length: (acc[gameSize] && acc[gameSize].length || 0) + 1,
-        average: (acc[gameSize] && acc[gameSize].sum / acc[gameSize].length) || 0
-      };
+        sum: newSum,
+        length: newLength,
+        average: newSum / newLength,
+      }
       return acc;
     }, {});
   }

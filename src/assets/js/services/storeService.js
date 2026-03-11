@@ -7,8 +7,9 @@ export class StoreService {
    * @param {any} value - La valeur à sauvegarder (sera convertie en JSON).
    * @param {Storage} storage - Le type de stockage (sessionStorage ou localStorage).
    */
+
   saveData(key, data, storage = sessionStorage) {
-    return;
+    storage.setItem(key, JSON.stringify(data));
   }
 
   /**
@@ -18,7 +19,13 @@ export class StoreService {
    * @returns {any|null} La valeur associée à la clé, ou null si absente ou invalide.
    */
   loadData(key, storage = sessionStorage) {
-    return null;
+    try {
+      const item = storage.getItem(key);
+      if (item === null) return null;
+      return JSON.parse(item);
+    } catch {
+      return null;
+    }
   }
 
   /**
@@ -27,7 +34,7 @@ export class StoreService {
    * @param {Storage} storage - Le type de stockage (sessionStorage ou localStorage).
    */
   clearData(key, storage = sessionStorage) {
-    return;
+    storage.removeItem(key);
   }
 
   /**

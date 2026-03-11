@@ -1,4 +1,4 @@
-import { GAME_CONFIG_KEY, LETTERS, NUMBERS } from "../utils/consts.js";
+import { GAME_CONFIG_KEY, GAME_STATE_KEY, LETTERS, NUMBERS } from "../utils/consts.js";
 import { shuffleArray } from "../utils/helper.js";
 import { StoreService } from "../services/storeService.js";
 import { ScoreManager } from "./scoreManager.js";
@@ -147,5 +147,25 @@ export class GameManager {
       name,
       this.gameState.remainingAttempts
     );
+  }
+  /** Sauvegarde l'état complet de la partie en cours dans localStorage */
+  saveGameState() {
+    const savedState = {
+      gameBoard: this.gameBoard,
+      gameState: this.gameState,
+    };
+    this.storeService.saveData(GAME_STATE_KEY, savedState, localStorage);
+  }
+  /** Charge l'état de la partie sauvegardée depuis localStorage */
+  loadSavedGameState() {
+    const saved = this.storeService.loadData(GAME_STATE_KEY, localStorage);
+    if (!saved) return false;
+    this.gameBoard = saved.gameBoard;
+    this.gameState = saved.gameState;
+    return true;
+  }
+  /** Supprime l'état de la partie sauvegardée */
+  clearGameState() {
+    this.storeService.clearData(GAME_STATE_KEY, localStorage);
   }
 }

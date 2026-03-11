@@ -1,4 +1,5 @@
 // TODO : Compléter la classe et les méthodes selon les besoins
+import { GAME_STATE_KEY } from "../utils/consts.js";
 export class ConfigurationInterfaceManager {
     constructor(storeService, gameConfigKey) {
         this.storeService = storeService;
@@ -11,6 +12,22 @@ export class ConfigurationInterfaceManager {
     initializeConfigurationPage() {
         const form = document.getElementById("game-config-form");
         // TODO : gérer la soumission du formulaire
+        const savedConfig = this.storeService.loadData(this.gameConfigKey);
+        if (savedConfig) {
+            const gameSizeEl = document.getElementById("game-size");
+            const maxAttemptsEl = document.getElementById("max-attempts");
+            if (gameSizeEl) gameSizeEl.value = savedConfig.gameSize;
+            if (maxAttemptsEl) maxAttemptsEl.value = savedConfig.maxAttempts;
+            const radios = form.querySelectorAll("input[name='cardType']");
+            radios.forEach(r => {r.checked = r.value === savedConfig.cardType; });
+        }
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const config = this.generateConfig(form);
+            this.storeService.clearData(GAME_STATE_KEY, localStorage);
+            this.storeService.saveData(this.gameConfigKey, config);
+            window.location.href = "game.html";
+        });
     }
 
     /**
@@ -19,6 +36,13 @@ export class ConfigurationInterfaceManager {
     * @returns {{gameSize: string, cardType: string, maxAttempts: number}} configuration de sauvegarde
     */
     generateConfig(formElement) {
-        return { gameSize: '', cardType: '', maxAttempts: -1 };
+        const gameSizeEl = formElement.querySelector("[name='gameSize']");
+        const cardTypeEl = formElement.querySelector("[name='cardType']:checked");
+        const maxAttempsEl = formElement.querySelector("[name='maxAttempts']");
+        return { 
+            gameSize: gameSizeEl ? gameSizeEl.value : '', 
+            cardType: cardTypeEl ? cardTypeEl.value : '', 
+            maxAttempts: maxAttempsEl ? parseInt(maxAttempsEl.value, 10) : -1,
+        };
     }
 }
